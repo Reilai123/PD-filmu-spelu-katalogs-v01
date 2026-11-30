@@ -7,7 +7,13 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 - **Izvēlētais variants:** B-tinker
 
 ## Plānotie uzlabojumi
-- TODO: pievieno savas 2–3 plānotās funkcijas.
+- meklet_katalogā()
+Pēc atslēgvārda izfiltrēs katalogu un parādīs tikai atbilstošos rezultātus.
+
+- dzēst_ierakstus()
+Iespēja izdzēst kādu izvēlēto kataloga ierakstu.
+
+
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.
