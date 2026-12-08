@@ -16,25 +16,24 @@ def atjaunot_sarakstu():
         saraksta_logs.insert(tk.END, teksts)
 
 def pievienot_ierakstu():
-    n = ievade_nosaukums.get()
+    n = ievade_nosaukums.get().strip()
     t = ievade_tips.cget("text")
-    z = ievade_zanrs.get()
+    z = ievade_zanrs.get().strip()
+    s = ievade_statuss.cget("text")
+
+    if not n or not t or not z or v is None or not s:
+            messagebox.showerror("Kļūda", "Lūdzu, aizpildiet visus laukus.")
+            return
     try:
         v = int(ievade_vertejums.get().strip())
     except ValueError:
         messagebox.showerror("Kļūda", "Vērtējumam jābūt veselam skaitlim.")
         return
-    s = ievade_statuss.cget("text")
     
-    if not n or not t or not z or v is None or not s:
-        messagebox.showerror("Kļūda", "Lūdzu, aizpildiet visus laukus.")
-        return
-    elif v < 0 or v > 10:
+    if not (0 <= v <= 10):
         messagebox.showerror("Kļūda", "Vērtējums jābūt skaitlim no 0 līdz 10.")
         return
     
-    else:
-        messagebox.showinfo("Veiksmīgi", f"Ieraksts '{n}' pievienots katalogam.")
 
     katalogs.append({
         "nosaukums": n,
@@ -44,11 +43,13 @@ def pievienot_ierakstu():
         "statuss": s
     })
 
+    messagebox.showinfo("Veiksmīgi", f"Ieraksts '{n}' pievienots katalogam.")
+
     ievade_nosaukums.delete(0, tk.END)
-    ievade_tips.setvar("text", "")
+    tip_var.set("")
     ievade_zanrs.delete(0, tk.END)
     ievade_vertejums.delete(0, tk.END)
-    ievade_statuss.setvar("text", "")
+    status_var.set("")
     atjaunot_sarakstu()
 
 logs = tk.Tk()
@@ -65,11 +66,13 @@ ievade_nosaukums = tk.Entry(logs)
 ievade_nosaukums.grid(row=2, column=1, padx=10)
 
 tk.Label(logs, text="Tips (Filma/Spēle):").grid(row=3, column=0, sticky="w", padx=10)
-ievade_tips = tk.OptionMenu(logs, tk.StringVar(value="Filma"), "Filma", "Spēle")
+tip_var = tk.StringVar()
+ievade_tips = tk.OptionMenu(logs, tip_var, "Filma", "Spēle")
 ievade_tips.grid(row=3, column=1, padx=10)
 
 tk.Label(logs, text="Žanrs:").grid(row=4, column=0, sticky="w", padx=10)
-ievade_zanrs = tk.Entry(logs)
+zanrs_var = tk.StringVar()
+ievade_zanrs = tk.OptionMenu(logs, zanrs_var, "Sci-Fi", "RPG", "Sandbox", "Draudzības", "Komēdija", "Dramatiska")
 ievade_zanrs.grid(row=4, column=1, padx=10)
 
 tk.Label(logs, text="Vērtējums (0-10):").grid(row=5, column=0, sticky="w", padx=10)
@@ -77,10 +80,12 @@ ievade_vertejums = tk.Entry(logs)
 ievade_vertejums.grid(row=5, column=1, padx=10)
 
 tk.Label(logs, text="Statuss (Pabeigts/Plānots):").grid(row=6, column=0, sticky="w", padx=10)
-ievade_statuss = tk.OptionMenu(logs, tk.StringVar(value="Pabeigts"), "Pabeigts", "Plānots")
+status_var = tk.StringVar()
+ievade_statuss = tk.OptionMenu(logs, status_var, "Pabeigts", "Plānots")
 ievade_statuss.grid(row=6, column=1, padx=10)
 
 tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).grid(row=7, column=0, columnspan=2, pady=10)
 
 atjaunot_sarakstu()
 logs.mainloop()
+#smeg
