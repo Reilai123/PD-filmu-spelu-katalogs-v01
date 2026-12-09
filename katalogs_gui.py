@@ -1,6 +1,7 @@
 # Filmu un spēļu katalogs v0.1 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox
+import random 
 
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
@@ -9,23 +10,29 @@ katalogs = [
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
 
-def atjaunot_sarakstu():
+def atjaunot_sarakstu(paradit_sarakstu=None):
     saraksta_logs.delete(0, tk.END)
-    for i, ieraksts in enumerate(katalogs):
+    if paradit_sarakstu is None:
+        dati = katalogs
+    else:
+        dati = paradit_sarakstu
+    
+    for i, ieraksts in enumerate(dati):
         teksts = f"{i + 1}. {ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10 - {ieraksts['statuss']} - {ieraksts['zanrs']}"
         saraksta_logs.insert(tk.END, teksts)
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get().strip()
-    t = ievade_tips.cget("text")
-    z = ievade_zanrs.get().strip()
-    s = ievade_statuss.cget("text")
+    t = tip_var.get().strip()
+    z = zanrs_var.get().strip()
+    s = status_var.get().strip()
+    v_teksts = ievade_vertejums.get().strip()
 
-    if not n or not t or not z or v is None or not s:
+    if not n or not t or not z or not v_teksts or not s:
             messagebox.showerror("Kļūda", "Lūdzu, aizpildiet visus laukus.")
             return
     try:
-        v = int(ievade_vertejums.get().strip())
+        v = int(v_teksts)
     except ValueError:
         messagebox.showerror("Kļūda", "Vērtējumam jābūt veselam skaitlim.")
         return
@@ -47,10 +54,14 @@ def pievienot_ierakstu():
 
     ievade_nosaukums.delete(0, tk.END)
     tip_var.set("")
-    ievade_zanrs.delete(0, tk.END)
+    zanrs_var.set("")
     ievade_vertejums.delete(0, tk.END)
     status_var.set("")
     atjaunot_sarakstu()
+
+
+
+
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.1")
