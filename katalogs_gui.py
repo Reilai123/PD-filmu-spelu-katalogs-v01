@@ -23,9 +23,9 @@ def atjaunot_sarakstu(paradit_sarakstu=None):
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get().strip()
-    t = tip_var.get().strip()
-    z = zanrs_var.get().strip()
-    s = status_var.get().strip()
+    t = tip_var.get()
+    z = zanrs_var.get()
+    s = status_var.get()
     v_teksts = ievade_vertejums.get().strip()
 
     if not n or not t or not z or not v_teksts or not s:
@@ -60,12 +60,21 @@ def pievienot_ierakstu():
     atjaunot_sarakstu()
 
 
+def ieteikt_sovakar(tips):
+    planotie = []
+    for ieraksts in katalogs:
+        if ieraksts["statuss"] == "Plānots" and ieraksts["tips"] == tips:
+            planotie.append(ieraksts)
+    if len(planotie) == 0:
+        messagebox.showinfo("Ieteikums", f"Nav nevienas plānotā ieraksta kategorijā '{tips}'.")
+        return
 
-
+    ieteikts = random.choice(planotie)
+    messagebox.showinfo("Ieteikums", f"Šodien ieteicams: {ieteikts['nosaukums']} ({ieteikts['zanrs']})")
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.1")
-logs.geometry("450x500")
+logs.geometry("450x620")
 
 tk.Label(logs, text="Mans katalogs").grid(row=0, column=0, columnspan=2, pady=10)
 
@@ -96,7 +105,8 @@ ievade_statuss = tk.OptionMenu(logs, status_var, "Pabeigts", "Plānots")
 ievade_statuss.grid(row=6, column=1, padx=10)
 
 tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).grid(row=7, column=0, columnspan=2, pady=10)
-
+tk.Button(logs, text="Ko spēlēt šovakar?", command=lambda: ieteikt_sovakar("Spēle")).grid(row=8, column=0, padx=10, pady=5)
+tk.Button(logs, text="Ko skatīties šovakar?", command=lambda: ieteikt_sovakar("Filma")).grid(row=8, column=1, padx=10, pady=5)
 atjaunot_sarakstu()
 logs.mainloop()
 #smeg
