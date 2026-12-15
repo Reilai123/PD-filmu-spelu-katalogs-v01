@@ -11,13 +11,14 @@ katalogs = [
 ]
 
 def atjaunot_sarakstu(paradit_sarakstu=None):
+    global pasreizejie_dati
     saraksta_logs.delete(0, tk.END)
     if paradit_sarakstu is None:
-        dati = katalogs
+        pasreizejie_dati = katalogs
     else:
-        dati = paradit_sarakstu
-    
-    for i, ieraksts in enumerate(dati):
+        pasreizejie_dati = paradit_sarakstu
+
+    for i, ieraksts in enumerate(pasreizejie_dati):
         teksts = f"{i + 1}. {ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10 - {ieraksts['statuss']} - {ieraksts['zanrs']}"
         saraksta_logs.insert(tk.END, teksts)
 
@@ -79,7 +80,7 @@ def meklet_ierakstus():
         return
     atrasti = []
     for ieraksts in katalogs:
-        if meklejums in ieraksts['nosaukums'].lower() or meklejums in ieraksts["žanrs"].lower():
+        if meklejums in ieraksts['nosaukums'].lower() or meklejums in ieraksts["zanrs"].lower():
             atrasti.append(ieraksts)
 
     if len(atrasti) == 0:
@@ -94,11 +95,12 @@ def dzest_ierakstu():
         messagebox.showerror("Kļūda", "Lūdzu, izvēlieties ierakstu, ko dzēst.")
         return
     indeks = izveletais[0]
-    dzestais_ieraksts = katalogs[indeks]["nosaukums"]
+    izveletais_ieraksts = pasreizejie_dati[indeks]
+    dzestais_ieraksts = izveletais_ieraksts["nosaukums"]
 
-    del katalogs[indeks]
+    katalogs.remove(izveletais_ieraksts)
     atjaunot_sarakstu()
-    messagebox.showinfo("Veiksmīgi", f"Ieraksts '{dzestais_ieraksts}' dzēsts no kataloga.")
+    messagebox.showinfo("Veiksmīgi", f"Ieraksts '{dzestais_ieraksts}' ir dzēsts no katalogs.")
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v1.0")
