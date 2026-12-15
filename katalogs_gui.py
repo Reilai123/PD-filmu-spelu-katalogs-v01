@@ -9,6 +9,7 @@ katalogs = [
     {"nosaukums": "Dune: Part Two", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 0, "statuss": "Plānots"},
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
+pasreizejie_dati = []
 
 def atjaunot_sarakstu(paradit_sarakstu=None):
     global pasreizejie_dati
@@ -58,6 +59,7 @@ def pievienot_ierakstu():
     zanrs_var.set("")
     ievade_vertejums.delete(0, tk.END)
     status_var.set("")
+    ievade_mekletajs.delete(0, tk.END)
     atjaunot_sarakstu()
 
 
@@ -88,12 +90,17 @@ def meklet_ierakstus(event=None):
 
     if len(atrasti) == 0:
         saraksta_logs.insert(tk.END, "Nav atrasts neviens ieraksts ar šo meklējumu.")
+
 def dzest_ierakstu():
+    if len(pasreizejie_dati) == 0:
+        messagebox.showerror("Kļūda", "Nav ierakstu, ko dzēst.")
+        return
     izveletais = saraksta_logs.curselection()
 
     if not izveletais:
         messagebox.showerror("Kļūda", "Lūdzu, izvēlieties ierakstu, ko dzēst.")
         return
+    
     indeks = izveletais[0]
     izveletais_ieraksts = pasreizejie_dati[indeks]
     dzestais_ieraksts = izveletais_ieraksts["nosaukums"]
@@ -102,14 +109,34 @@ def dzest_ierakstu():
     atjaunot_sarakstu()
     messagebox.showinfo("Veiksmīgi", f"Ieraksts '{dzestais_ieraksts}' ir dzēsts no katalogs.")
 
+
+# Krāsas un foni
+BG_GALVENAIS = "#1e1e2e"    # Tumšs fons
+BG_RAMIS = "#28283d"        # Nedaudz gaišāks rāmju fons
+BG_IEVADE = "#363652"       # Ievades lauku fons
+FG_TEKSTS = "#cdd6f4"       # Gaišs teksts
+FG_VIRSRAKSTS = "#89b4fa"   # Gaiši zils akcents
+BTN_ZALS = "#a6e3a1"        # Zaļa poga (Pievienot)
+BTN_ZILS = "#89b4fa"        # Zila poga (Ieteikt)
+BTN_SARKANS = "#f38ba8"     # Sarkana poga (Dzēst)
+BTN_NEITRALS = "#45475a"    # Neitrāla poga (Notīrīt)
+BTN_TEKSTS = "#11111b"      # Tumšs teksts uz spilgtām pogām
+
+FONTS_VIRSRAKSTS = ("Segoe UI", 16, "bold")
+FONTS_RAMIS = ("Segoe UI", 10, "bold")
+FONTS_TEKSTS = ("Segoe UI", 10)
+FONTS_SARAKSTS = ("Segoe UI", 10)
+
+
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v1.0")
-logs.geometry("450x680")
+logs.geometry("580x700")
+logs.configure(bg=BG_GALVENAIS)
+logs.resizable(False, False)
 
-tk.Label(logs, text="Mans katalogs").grid(row=0, column=0, columnspan=2, pady=10)
-
-saraksta_logs = tk.Listbox(logs, width=55, height=10)
-saraksta_logs.grid(row=1, column=0, columnspan=2, padx=10)
+tk.Label(logs, text="Filmu un spēļu katalogs",
+          font=FONTS_VIRSRAKSTS, bg=BG_GALVENAIS, fg=FG_VIRSRAKSTS
+         ).pack(pady=(15, 10))
 
 tk.Label(logs, text="Nosaukums:").grid(row=2, column=0, sticky="w", padx=10)
 ievade_nosaukums = tk.Entry(logs)
@@ -144,9 +171,6 @@ tk.Label(logs, text="Meklēt (raksti uzreiz):").grid(row=11, column=0, sticky="w
 ievade_mekletajs = tk.Entry(logs)
 ievade_mekletajs.grid(row=11, column=1, padx=10, pady=5)
 ievade_mekletajs.bind("<KeyRelease>", meklet_ierakstus)
-def notirit_mekleto():
-    ievade_mekletajs.delete(0, tk.END)
-    atjaunot_sarakstu()
 
 atjaunot_sarakstu()
 logs.mainloop()
