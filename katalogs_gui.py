@@ -73,21 +73,21 @@ def ieteikt_sovakar(tips):
     ieteikts = random.choice(planotie)
     messagebox.showinfo("Ieteikums", f"Šodien ieteicams: {ieteikts['nosaukums']} ({ieteikts['zanrs']})")
 
-def meklet_ierakstus():
+def meklet_ierakstus(event=None):
     meklejums = ievade_mekletajs.get().strip().lower()
+    
     if not meklejums:
         atjaunot_sarakstu()
         return
+    
     atrasti = []
     for ieraksts in katalogs:
         if meklejums in ieraksts['nosaukums'].lower() or meklejums in ieraksts["zanrs"].lower():
             atrasti.append(ieraksts)
+    atjaunot_sarakstu(atrasti)
 
     if len(atrasti) == 0:
-        messagebox.showinfo("Meklēšana", "Nav atrasts neviens ieraksts.")
-    else:
-        atjaunot_sarakstu(atrasti)
-
+        saraksta_logs.insert(tk.END, "Nav atrasts neviens ieraksts ar šo meklējumu.")
 def dzest_ierakstu():
     izveletais = saraksta_logs.curselection()
 
@@ -138,14 +138,15 @@ tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).grid(row=7, column
 tk.Button(logs, text="Ko spēlēt šovakar?", command=lambda: ieteikt_sovakar("Spēle")).grid(row=8, column=0, padx=10, pady=5)
 tk.Button(logs, text="Ko skatīties šovakar?", command=lambda: ieteikt_sovakar("Filma")).grid(row=8, column=1, padx=10, pady=5)
 
-tk.Label(logs, text="Meklēt ierakstus:").grid(row=9, column=0, sticky="w", padx=10)
-ievade_mekletajs = tk.Entry(logs)
-ievade_mekletajs.grid(row=9, column=1, padx=10, pady=5)
-
-tk.Button(logs, text="Meklēt", command=meklet_ierakstus).grid(row=10, column=0, columnspan=2, pady=10)
-tk.Button(logs, text="Rādīt visu sarakstu", command=lambda: atjaunot_sarakstu()).grid(row=11, column=0, columnspan=2, pady=5)
-
 tk.Button(logs, text="Dzēst ierakstu", command=dzest_ierakstu).grid(row=12, column=0, columnspan=2, pady=10)
+
+tk.Label(logs, text="Meklēt (raksti uzreiz):").grid(row=11, column=0, sticky="w", padx=10)
+ievade_mekletajs = tk.Entry(logs)
+ievade_mekletajs.grid(row=11, column=1, padx=10, pady=5)
+ievade_mekletajs.bind("<KeyRelease>", meklet_ierakstus)
+def notirit_mekleto():
+    ievade_mekletajs.delete(0, tk.END)
+    atjaunot_sarakstu()
 
 atjaunot_sarakstu()
 logs.mainloop()
