@@ -87,9 +87,22 @@ def meklet_ierakstus():
     else:
         atjaunot_sarakstu(atrasti)
 
+def dzest_ierakstu():
+    izveletais = saraksta_logs.curselection()
+
+    if not izveletais:
+        messagebox.showerror("Kļūda", "Lūdzu, izvēlieties ierakstu, ko dzēst.")
+        return
+    indeks = izveletais[0]
+    dzestais_ieraksts = katalogs[indeks]["nosaukums"]
+
+    del katalogs[indeks]
+    atjaunot_sarakstu()
+    messagebox.showinfo("Veiksmīgi", f"Ieraksts '{dzestais_ieraksts}' dzēsts no kataloga.")
+
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.1")
-logs.geometry("450x620")
+logs.title("Filmu un spēļu katalogs v1.0")
+logs.geometry("450x680")
 
 tk.Label(logs, text="Mans katalogs").grid(row=0, column=0, columnspan=2, pady=10)
 
@@ -129,6 +142,9 @@ ievade_mekletajs.grid(row=9, column=1, padx=10, pady=5)
 
 tk.Button(logs, text="Meklēt", command=meklet_ierakstus).grid(row=10, column=0, columnspan=2, pady=10)
 tk.Button(logs, text="Rādīt visu sarakstu", command=lambda: atjaunot_sarakstu()).grid(row=11, column=0, columnspan=2, pady=5)
+
+tk.Button(logs, text="Dzēst ierakstu", command=dzest_ierakstu).grid(row=12, column=0, columnspan=2, pady=10)
+
 atjaunot_sarakstu()
 logs.mainloop()
 #smeg
